@@ -7,7 +7,7 @@
   "rationale": "It\u2019s important to correctly configure DNS settings to ensure that the fully qualified domain name (FQDN) of the App Service app resolves to the private endpoint IP address.",
   "impact": "Incorrectly configured DNS settings may result in unintentional exposure of traffic to the public internet.",
   "remediation": {
-    "text": "\n\t\t\tRemediate from Azure Portal\n\t\t\t\n\t\t\t1. Go to App Services.\n\t\t\t2. Click the name of an app.\n\t\t\t3. Under Settings, click Networking.\n\t\t\t4. Under Inbound traffic configuration, click the link next to Private \n\t\t\tendpoints.\n\t\t\t5. Click the name of a private endpoint.\n\t\t\t6. Under Settings, click DNS configuration.\n\t\t\t7. Ensure a configuration is displayed with a value for Private DNS zone.\n\t\t\t8. Repeat steps 1-7 for each app and private endpoint.\n\t\t",
+    "text": "\n\t\t\tRemediate from Azure Portal\n\t\t\t\n\t\t\t1. Go to App Services.\n\t\t\t2. Click the name of an app.\n\t\t\t3. Under Settings, click Network.\n\t\t\t4. Under Inbound traffic configuration, click the link next to Private \n\t\t\tendpoints.\n\t\t\t5. Click the name of a private endpoint.\n\t\t\t6. Under Settings, click DNS configuration.\n\t\t\t7. Ensure a configuration is displayed with a value for Private DNS zone.\n\t\t\t8. Repeat steps 1-7 for each app and private endpoint.\n\t\t",
     "code": {
       "powerShell": null,
       "iac": null,

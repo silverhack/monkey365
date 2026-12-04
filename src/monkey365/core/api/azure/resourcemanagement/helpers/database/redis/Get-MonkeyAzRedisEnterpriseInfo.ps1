@@ -108,7 +108,7 @@ Function Get-MonkeyAzRedisEnterpriseInfo {
 					}
 					$privateEndpoint = Get-MonkeyAzRedisPrivateEndpoint @p
                     If($privateEndpoint){
-                        $newRedis.networking.privateEndpointConnections = $privateEndpoint
+                        $newRedis.network.privateEndpointConnections = $privateEndpoint
                     }
                     #Get locks
                     $newRedis.locks = $newRedis | Get-MonkeyAzLockInfo

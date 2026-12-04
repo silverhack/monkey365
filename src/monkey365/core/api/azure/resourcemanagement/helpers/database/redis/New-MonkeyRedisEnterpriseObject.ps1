@@ -64,7 +64,7 @@ Function New-MonkeyRedisEnterpriseObject {
                     accessPolicy = $null;
                     accessPolicyAssignments = $null;
                 }
-                networking = [PSCustomObject]@{
+                network = [PSCustomObject]@{
                     minimumTlsVersion = $InputObject.properties | Select-Object -ExpandProperty minimumTlsVersion -ErrorAction Ignore
                     settings = [PSCustomObject]@{
                         hostName = $InputObject.properties | Select-Object -ExpandProperty hostName -ErrorAction Ignore

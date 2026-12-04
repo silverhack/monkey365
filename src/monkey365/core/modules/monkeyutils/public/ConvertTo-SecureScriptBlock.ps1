@@ -89,6 +89,7 @@ Function ConvertTo-SecureScriptBlock{
             $sbTest = $sbTest -replace '(?i)\.?Count', ''
             #Replace final dots
             $sbTest = $sbTest -replace '\.', ''
+            $sbTest = $sbTest -replace '(?i)\[object\[\]\]',''
             #Create an scriptblock that will not be executed
             $ScriptBlock = [scriptblock]::Create($sbTest)
             try{

@@ -46,7 +46,8 @@
         "id": "StorageId",
         "name": "name",
         "location": "location",
-        "networking.privateEndpointConnections": "privateEndpoints"
+        "properties": "properties",
+        "network": "network"
       },
       "expandObject": null
     },
@@ -66,7 +67,7 @@
               ]
             ],
             "operator": "and",
-            "whereObject": "privateEndpoints",
+            "whereObject": "network.privateEndpointConnections",
             "atLeast": 1
           }
         ]
@@ -83,7 +84,7 @@
           "id": "id",
           "name": "Name",
           "location": "Location",
-          "properties.privateEndpointConnections": "Private Endpoints"
+          "network.privateEndpointConnections": "Private Endpoints"
         },
         "expandObject": null
       },
@@ -95,7 +96,8 @@
           "properties": [
             "id",
             "name",
-            "properties"
+            "properties",
+            "network"
           ],
           "expandObject": null,
           "limit": null

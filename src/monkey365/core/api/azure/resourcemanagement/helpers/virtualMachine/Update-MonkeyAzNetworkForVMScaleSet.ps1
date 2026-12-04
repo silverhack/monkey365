@@ -89,9 +89,9 @@ Function Update-MonkeyAzNetworkForVMScaleSet {
             #Update object
             $target = if($InputObject.id){$InputObject.id}elseif($InputObject.name){$InputObject.name}else{'Virtual Machine Scale Set'}
             If($PSCmdlet.ShouldProcess($target, 'Update network configuration')){
-                $InputObject.networking.virtualNetworks = $vnetworks;
-                $InputObject.networking.networkSecurityGroups = $nsgs;
-                $InputObject.networking.subnets = $subnets;
+                $InputObject.network.virtualNetworks = $vnetworks;
+                $InputObject.network.networkSecurityGroups = $nsgs;
+                $InputObject.network.subnets = $subnets;
             }
             #return object
             return $InputObject

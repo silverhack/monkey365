@@ -43,7 +43,7 @@
           {
             "conditions": [
               [
-                "networking.endToEndEncryptionEnabled",
+                "network.endToEndEncryptionEnabled",
                 "ne",
                 "true"
               ]
@@ -71,7 +71,7 @@
           "name": "Name",
           "location": "location",
           "resourceGroupName": "Resource Group Name",
-          "networking.endToEndEncryptionEnabled": "E2E Encryption"
+          "network.endToEndEncryptionEnabled": "E2E Encryption"
         },
         "expandObject": null
       },
@@ -84,7 +84,7 @@
             "name",
             "location",
             "resourceGroupName",
-            "networking"
+            "network"
           ],
           "expandObject": null,
           "limit": null
@@ -100,7 +100,7 @@
           "name": "Name",
           "location": "location",
           "resourceGroupName": "Resource Group Name",
-          "networking.endToEndEncryptionEnabled": "E2E Encryption"
+          "network.endToEndEncryptionEnabled": "E2E Encryption"
         },
         "expandObject": null
       },

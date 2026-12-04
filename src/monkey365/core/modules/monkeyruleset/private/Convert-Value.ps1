@@ -46,15 +46,41 @@ Function Convert-Value{
         [int]$int_min_value = [int32]::MinValue;
         [double]$double_min_value  = [double]::MinValue;
         [int64]$integer64_minimum = [int64]::MinValue;
-        [datetime]$datetime_min_value  = [datetime]::MinValue
-        [String[]]$formats = "MM/dd/yyyy", "dd/MM/yyyy h:mm:ss", "MM/dd/yyyy hh:mm tt", "yyyy'-'MM'-'dd'T'HH':'mm':'ss";
+        [datetime]$parsedDate = [datetime]::MinValue
+        [System.String[]]$formats = @(
+            # Microsoft Graph / ISO 8601
+            "yyyy-MM-ddTHH:mm:ssK",
+            "yyyy-MM-ddTHH:mm:ss.FFFFFFFK",
+            # ISO 8601
+            "yyyy-MM-ddTHH:mm:ss",
+            "yyyy-MM-ddTHH:mm:ss.FFFFFFF",
+            "yyyy-MM-dd HH:mm:ss",
+            "yyyy-MM-dd",
+            # European formats
+            "d/M/yyyy H:mm:ss",
+            "d/M/yyyy H:mm",
+            "d/M/yyyy",
+            # US formats
+            "M/d/yyyy h:mm:ss tt",
+            "M/d/yyyy h:mm tt",
+            "M/d/yyyy H:mm:ss",
+            "M/d/yyyy H:mm",
+            "M/d/yyyy"
+        )
     }
     Process{
         #End refs
         [bool]$integer = [int]::TryParse($Value, [ref]$int_min_value);
         [bool]$integer64 = [int64]::TryParse($Value, [ref]$integer64_minimum);
         [bool]$double = [Double]::TryParse($Value,[ref]$double_min_value);
-        [bool]$isdatetime = [datetime]::TryParseExact($Value, $formats,[System.Globalization.CultureInfo]::InvariantCulture,[System.Globalization.DateTimeStyles]::None, [ref]$datetime_min_value);
+        #[bool]$isdatetime = [datetime]::TryParseExact($Value, $formats,[System.Globalization.CultureInfo]::InvariantCulture,[System.Globalization.DateTimeStyles]::None, [ref]$datetime_min_value);
+        $isDateTime = [datetime]::TryParseExact(
+            $Value,
+            $formats,
+            [System.Globalization.CultureInfo]::InvariantCulture,
+            [System.Globalization.DateTimeStyles]::AllowWhiteSpaces,
+            [ref]$parsedDate
+        )
         #Evaluate value
         If([bool]::TryParse($Value, [ref]$out)){
             return [System.Convert]::ToBoolean($Value);
@@ -68,8 +94,8 @@ Function Convert-Value{
         elseif($integer64 -eq $True){
             return [System.Convert]::ToInt64($Value);
         }
-        elseif($isdatetime -eq $True){
-            [System.Convert]::ToDateTime($Value);
+        elseif($isdatetime){
+            return $parsedDate.ToString("o",[System.Globalization.CultureInfo]::InvariantCulture)
         }
         elseif($null -ne $Value -and [string]::IsNullOrWhiteSpace($Value)){
             return $Value.ToString()

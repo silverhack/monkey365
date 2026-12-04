@@ -58,7 +58,7 @@ Function New-MonkeyContainerObject {
                 encryption = $InputObject.properties | Select-Object -ExpandProperty encryption -ErrorAction Ignore;
                 resourceGroupName = $InputObject.Id.Split("/")[4];
                 containers = $null;
-                networking = [PSCustomObject]@{
+                network = [PSCustomObject]@{
                     settings = [PSCustomObject]@{
                         hostName = If($null -ne $InputObject.properties.PsObject.Properties.Item('ipAddress')){$InputObject.properties.ipAddress | Select-Object -ExpandProperty fqdn -ErrorAction Ignore}Else{$null}
                         ports = If($null -ne $InputObject.properties.PsObject.Properties.Item('ipAddress')){$InputObject.properties.ipAddress | Select-Object -ExpandProperty ports -ErrorAction Ignore}Else{$null}

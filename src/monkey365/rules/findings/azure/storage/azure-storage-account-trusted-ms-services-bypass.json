@@ -43,12 +43,12 @@
           {
             "conditions": [
               [
-                "networking.allowAzureServices",
+                "network.allowAzureServices",
                 "eq",
                 "False"
               ],
               [
-                "networking.allowAccessFromAllNetworks",
+                "network.allowAccessFromAllNetworks",
                 "eq",
                 "true"
               ]
@@ -69,8 +69,8 @@
           "name": "Name",
           "creationTime": "Creation Time",
           "location": "Location",
-          "networking.allowAzureServices": "Allow Azure services",
-          "networking.allowAccessFromAllNetworks": "Allow Access From All Networks"
+          "network.allowAzureServices": "Allow Azure services",
+          "network.allowAccessFromAllNetworks": "Allow Access From All Networks"
         },
         "expandObject": null
       },
@@ -83,7 +83,7 @@
             "name",
             "location",
             "ResourceGroupName",
-            "networking"
+            "network"
           ],
           "expandObject": null,
           "limit": null
@@ -99,8 +99,8 @@
           "name": "Name",
           "creationTime": "Creation Time",
           "location": "Location",
-          "networking.allowAzureServices": "Allow Azure services",
-          "networking.allowAccessFromAllNetworks": "Allow Access From All Networks"
+          "network.allowAzureServices": "Allow Azure services",
+          "network.allowAccessFromAllNetworks": "Allow Access From All Networks"
         },
         "expandObject": null
       },

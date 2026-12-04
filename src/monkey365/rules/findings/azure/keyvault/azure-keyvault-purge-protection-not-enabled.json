@@ -43,7 +43,7 @@
           {
             "conditions": [
               [
-                "properties.enablePurgeProtection",
+                "protection.enablePurgeProtection",
                 "eq",
                 "false"
               ]

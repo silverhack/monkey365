@@ -12,7 +12,6 @@ Depending on what workloads you are trying to connect, Monkey365 will require th
     * **Global Reader** and **Security Reader** roles in all the subscriptions to assess
 * Microsoft 365 environments
     * Grant the given identity the role of **Global Reader**
-    * For SharePoint Online, grant the given identity the role of **Sharepoint Administrator**. Please note that Global Reader role can't access to SharePoint admin features as a reader using PowerShell. Please refer to the <a href='https://docs.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#global-reader' target='_blank'>Global Reader</a> notes on Microsoft.
 
 ## Service Principal Authentication
 
@@ -33,12 +32,10 @@ Access to APIs and Microsoft services require configuration of access scopes and
 	* SecurityEvents.Read.All,
 	* IdentityRiskEvent.Read.All
 	* UserAuthenticationMethod.Read.All
-	
 * Azure
     * **Reader** role in all the subscriptions to assess
 * SharePoint Online
-	* Sites.FullControl.All
-	* Grant the given identity the role of **SharePoint Administrator**
+	* Sites.Read.All
 * Exchange Online and Security and Compliance
     * Exchange.ManageAsApp
 	* Grant the given identity the role of **Global Reader**

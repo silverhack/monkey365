@@ -70,9 +70,9 @@ Function Get-MonkeyAzAppService {
                 #Get virtual network if any
                 $vnetwork = $app_service.properties | Select-Object -ExpandProperty virtualNetworkSubnetId -ErrorAction Ignore
                 If($null -ne $vnetwork){
-                    $app_service.networking.subnet = $vnetwork;
+                    $app_service.network.subnet = $vnetwork;
                     #Get virtual network Id
-                    $app_service.networking.virtualNetworkId = $vnetwork.Remove($vnetwork.LastIndexOf('/subnets/'))
+                    $app_service.network.virtualNetworkId = $vnetwork.Remove($vnetwork.LastIndexOf('/subnets/'))
                 }
                 #######Get Private Endpoint connections########
                 $p = @{
@@ -82,7 +82,7 @@ Function Get-MonkeyAzAppService {
                     Verbose = $O365Object.verbose;
                     Debug = $O365Object.debug;
 				}
-				$app_service.networking.privateEndpointConnections = Get-MonkeyAzGenericPrivateEndpoint @p
+				$app_service.network.privateEndpointConnections = Get-MonkeyAzGenericPrivateEndpoint @p
                 #Get app configuration
                 $p = @{
 		            InputObject = $app_service;
@@ -94,7 +94,7 @@ Function Get-MonkeyAzAppService {
 	            $app_service.config = Get-MonkeyAzAppServiceConfiguration @p
                 If($null -ne $app_service.config){
                     #Get MinTls version
-                    $app_service.networking.minimumTlsVersion = $app_service.config.properties | Select-Object -ExpandProperty minTlsVersion -ErrorAction Ignore
+                    $app_service.network.minimumTlsVersion = $app_service.config.properties | Select-Object -ExpandProperty minTlsVersion -ErrorAction Ignore
                 }
                 #Get app auth settings
                 $p = @{
@@ -131,7 +131,7 @@ Function Get-MonkeyAzAppService {
                     Debug = $O365Object.debug;
                     InformationAction = $O365Object.InformationAction;
 	            }
-	            $app_service.networking.hybridConnectionRelays = Get-MonkeyAzAppServiceHybridConnectionRelay @p
+	            $app_service.network.hybridConnectionRelays = Get-MonkeyAzAppServiceHybridConnectionRelay @p
                 #Get app virtual network connections
                 $p = @{
 		            InputObject = $app_service;
@@ -140,7 +140,7 @@ Function Get-MonkeyAzAppService {
                     Debug = $O365Object.debug;
                     InformationAction = $O365Object.InformationAction;
 	            }
-	            $app_service.networking.virtualNetworkConnections = Get-MonkeyAzAppServiceVirtualNetworkConnection @p
+	            $app_service.network.virtualNetworkConnections = Get-MonkeyAzAppServiceVirtualNetworkConnection @p
                 #Get app basic publishing credentials policies
                 $p = @{
 		            InputObject = $app_service;

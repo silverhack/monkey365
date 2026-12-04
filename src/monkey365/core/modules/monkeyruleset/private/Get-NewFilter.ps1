@@ -61,13 +61,15 @@ Function Get-NewFilter{
         If($LeftItem -match '\{\$cutoffDateInDays\((\d+)\)\}'){
             $days = $Matches[1]
             If($null -ne $days){
-                $LeftItem = (Get-Date).AddDays(-$days)
+                #$LeftItem = (Get-Date).AddDays(-$days)
+                $LeftItem = [datetime]::UtcNow.AddDays(-$days)
             }
         }
         If($RightItem -match '\{\$cutoffDateInDays\((\d+)\)\}'){
             $days = $Matches[1]
             If($null -ne $days){
-                $RightItem = (Get-Date).AddDays(-$days)
+                #$RightItem = (Get-Date).AddDays(-$days)
+                $RightItem = [datetime]::UtcNow.AddDays(-$days)
             }
         }
         $LeftCastValue = Convert-Value -Value $LeftItem;
@@ -83,7 +85,8 @@ Function Get-NewFilter{
                 $tmp_filter = ('@({0})' -f ('"' + ($LeftCastValue -join '","')+ '"'))
             }
             ElseIf($LeftCastValue -is [System.String] -and $LeftCastValue.Contains('@')){
-                $tmp_filter = ("$_.'{0}'" -f $LeftItem)
+                $EscapedProperty = [System.Management.Automation.Language.CodeGeneration]::EscapeSingleQuotedStringContent([System.String]$LeftItem);
+                $tmp_filter = ('$_.''{0}''' -f $EscapedProperty)
             }
             Else{
                 $tmp_filter = ('$_.{0}' -f $LeftItem)
@@ -119,6 +122,7 @@ Function Get-NewFilter{
             ElseIf($pipeline){
                 $tmp_filter = ('$_ -{0} "{1}"' -f $Operator, $RightCastValue)
             }
+            <#
             ElseIf($LeftItem.Contains('@odata.type')){
                 #First remove odata.type
                 $leftQuery = $LeftItem -replace '\.?["'']?@odata\.type["'']?',""
@@ -139,8 +143,21 @@ Function Get-NewFilter{
                     }
                 }
             }
+            #>
+            ElseIf ($LeftItem -match '^(?:(?<Path>.+)\.)?["'']?(?<Annotation>@odata\.[\w]+)["'']?$'){
+                $PropertyPath = $Matches['Path']
+                $Annotation = $Matches['Annotation']
+                $EscapedAnnotation = [System.Management.Automation.Language.CodeGeneration]::EscapeSingleQuotedStringContent([System.String]$Annotation)
+                If ([String]::IsNullOrEmpty($PropertyPath)){
+                    $tmp_filter = ('$_.''{0}'' -{1} {2}' -f $EscapedAnnotation, $Operator, $rightCondition)
+                }
+                Else{
+                    $tmp_filter = ('$_.{0}.''{1}'' -{2} {3}' -f $PropertyPath, $EscapedAnnotation, $Operator, $rightCondition)
+                }
+            }
             ElseIf($Operator.ToLower() -eq 'in' -or $Operator.ToLower() -eq 'notin'){
-                $tmp_filter = ('"{0}" -{1} $_.{2}' -f $LeftItem, $Operator, $RightCastValue)
+                $leftCondition = Get-CastValue -InputObject $LeftItem
+                $tmp_filter = ('{0} -{1} $_.{2}' -f $leftCondition, $Operator, $RightCastValue)
             }
             Else{
                 $tmp_filter = ('$_.{0} -{1} {2}' -f $LeftItem, $Operator, $rightCondition)
@@ -154,7 +171,8 @@ Function Get-NewFilter{
                 $tmp_filter = ('$_ -{0} ${1}' -f $Operator, $RightCastValue)
             }
             ElseIf($LeftItem.Contains('@')){
-                $tmp_filter = ('$_."{0}" -{1} {2}' -f $LeftItem, $Operator, $RightCastValue)
+                $EscapedProperty = [System.Management.Automation.Language.CodeGeneration]::EscapeSingleQuotedStringContent([System.String]$LeftItem);
+                $tmp_filter = ('$_.''{0}'' -{1} {2}' -f $EscapedProperty, $Operator, $RightCastValue)
             }
             Else{
                 $tmp_filter = ('$_.{0} -{1} ${2}' -f $LeftItem, $Operator, $RightCastValue)
@@ -180,7 +198,8 @@ Function Get-NewFilter{
                 $tmp_filter = ('$_ -{0} $_.{1}' -f $Operator, $RightCastValue)
             }
             ElseIf($LeftItem.Contains('@')){
-                $tmp_filter = ('$_."{0}" -{1} {2}' -f $LeftItem, $Operator, $RightCastValue)
+                $EscapedProperty = [System.Management.Automation.Language.CodeGeneration]::EscapeSingleQuotedStringContent([System.String]$LeftItem);
+                $tmp_filter = ('$_.''{0}'' -{1} {2}' -f $EscapedProperty, $Operator, $RightCastValue)
             }
             Else{
                 $tmp_filter = ('$_.{0} -{1} {2}' -f $LeftItem, $Operator, $RightCastValue)

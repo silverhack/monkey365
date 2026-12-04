@@ -46,7 +46,7 @@
           {
             "conditions": [
               [
-                "networking.supportsHttpsTrafficOnly",
+                "network.supportsHttpsTrafficOnly",
                 "eq",
                 "False"
               ]
@@ -66,7 +66,7 @@
           "name": "Name",
           "creationTime": "Creation Time",
           "location": "Location",
-          "networking.supportsHttpsTrafficOnly": "Https Only"
+          "network.supportsHttpsTrafficOnly": "Https Only"
         },
         "expandObject": null
       },
@@ -79,7 +79,7 @@
             "name",
             "location",
             "ResourceGroupName",
-            "networking"
+            "network"
           ],
           "expandObject": null,
           "limit": null
@@ -95,7 +95,7 @@
           "name": "Name",
           "creationTime": "Creation Time",
           "location": "Location",
-          "networking.supportsHttpsTrafficOnly": "Https Only"
+          "network.supportsHttpsTrafficOnly": "Https Only"
         },
         "expandObject": null
       },

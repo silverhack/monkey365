@@ -44,12 +44,12 @@
           {
             "conditions": [
               [
-                "networking.firewall.StartIpAddress",
+                "network.firewall.StartIpAddress",
                 "eq",
                 "_ARG_0_"
               ],
               [
-                "networking.firewall.EndIpAddress",
+                "network.firewall.EndIpAddress",
                 "eq",
                 "_ARG_1_"
               ]
@@ -70,11 +70,11 @@
           "name": "Server Name",
           "location": "Location",
           "resourceGroupName": "Resource Group",
-          "networking.firewall.RuleName": "Rule Name",
-          "networking.firewall.StartIpAddress": "StartIpAddress",
-          "networking.firewall.EndIpAddress": "EndIpAddress"
+          "network.firewall.RuleName": "Rule Name",
+          "network.firewall.StartIpAddress": "StartIpAddress",
+          "network.firewall.EndIpAddress": "EndIpAddress"
         },
-        "expandObject": "networking.firewall"
+        "expandObject": "network.firewall"
       },
       "table": "default",
       "decorate": [],
@@ -88,7 +88,7 @@
             "StartIpAddress",
             "EndIpAddress"
           ],
-          "expandObject": "networking.firewall",
+          "expandObject": "network.firewall",
           "limit": null
         },
         "showGoToButton": true,
@@ -102,11 +102,11 @@
           "name": "Server Name",
           "location": "Location",
           "resourceGroupName": "Resource Group",
-          "networking.firewall.RuleName": "Rule Name",
-          "networking.firewall.StartIpAddress": "StartIpAddress",
-          "networking.firewall.EndIpAddress": "EndIpAddress"
+          "network.firewall.RuleName": "Rule Name",
+          "network.firewall.StartIpAddress": "StartIpAddress",
+          "network.firewall.EndIpAddress": "EndIpAddress"
         },
-        "expandObject": "networking.firewall"
+        "expandObject": "network.firewall"
       },
       "status": {
         "keyName": [

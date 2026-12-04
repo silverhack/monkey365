@@ -70,7 +70,7 @@ Function New-MonkeyStorageAccountObject {
                     queues = $null;
                     tables = $null;
                 };
-                networking = [PSCustomObject]@{
+                network = [PSCustomObject]@{
                     minimumTlsVersion = $InputObject.properties | Select-Object -ExpandProperty minimumTlsVersion -ErrorAction Ignore
                     supportsHttpsTrafficOnly = $InputObject.properties.supportsHttpsTrafficOnly;
                     allowCrossTenantReplication = if($null -ne $InputObject.properties.Psobject.Properties.Item('allowCrossTenantReplication')){$InputObject.properties.allowCrossTenantReplication}else{$true};

@@ -7,7 +7,7 @@
   "rationale": "Routing all outbound traffic through the virtual network enhances security.",
   "impact": "Additional configuration may be required to ensure that traffic is routed properly.",
   "remediation": {
-    "text": "\n\t\t\t#### Remediate from Azure Portal\n\t\t\t1. Go to App Services.\n\t\t\t2. Click the name of an app.\n\t\t\t3. Under Settings, click Networking.\n\t\t\t4. Under Outbound traffic configuration, next to Virtual network integration, click the virtual network and subnet name.\n\t\t\t5. Under Application routing, check the box next to Outbound internet traffic.\n\t\t\t6. Click Apply. \n\t\t\t7. Repeat steps 1-6 for each app requiring remediation.\n\t\t",
+    "text": "\n\t\t\t#### Remediate from Azure Portal\n\t\t\t1. Go to App Services.\n\t\t\t2. Click the name of an app.\n\t\t\t3. Under Settings, click network.\n\t\t\t4. Under Outbound traffic configuration, next to Virtual network integration, click the virtual network and subnet name.\n\t\t\t5. Under Application routing, check the box next to Outbound internet traffic.\n\t\t\t6. Click Apply. \n\t\t\t7. Repeat steps 1-6 for each app requiring remediation.\n\t\t",
     "code": {
       "powerShell": null,
       "iac": null,

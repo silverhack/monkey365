@@ -69,10 +69,10 @@ Function Get-MonkeyAzSQlManagedInstanceServer {
                 #Get Encryption type if any
                 $new_dbServer.encryption = $new_dbServer.properties | Select-Object -ExpandProperty keyId -ErrorAction Ignore
                 # Get subnet if any
-                $new_dbServer.networking.subnet = $new_dbServer.properties | Select-Object -ExpandProperty subnetId -ErrorAction Ignore
+                $new_dbServer.network.subnet = $new_dbServer.properties | Select-Object -ExpandProperty subnetId -ErrorAction Ignore
                 #Get virtual network if any
-                If($new_dbServer.networking.subnet){
-                    $new_dbServer.networking.virtualNetworkId = $new_dbServer.networking.subnet.Remove($new_dbServer.networking.subnet.LastIndexOf('/subnets/'))
+                If($new_dbServer.network.subnet){
+                    $new_dbServer.network.virtualNetworkId = $new_dbServer.network.subnet.Remove($new_dbServer.network.subnet.LastIndexOf('/subnets/'))
                 }
                 # Get databases
                 $new_dbServer.databases = $new_dbServer | Get-MonkeyAzSQlManagedInstanceDatabase
@@ -165,7 +165,7 @@ Function Get-MonkeyAzSQlManagedInstanceServer {
                     Verbose = $O365Object.verbose;
                     Debug = $O365Object.debug;
 				}
-				$new_dbServer.networking.privateEndpointConnections = Get-MonkeyAzSQLServerPrivateEndpointConnection @p
+				$new_dbServer.network.privateEndpointConnections = Get-MonkeyAzSQLServerPrivateEndpointConnection @p
                 #Get locks
                 $new_dbServer.locks = $new_dbServer | Get-MonkeyAzLockInfo
                 #Get diagnostic settings

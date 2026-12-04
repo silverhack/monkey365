@@ -48,7 +48,8 @@
         "id": "keyVaultId",
         "name": "name",
         "location": "location",
-        "networking.privateEndpointConnections": "privateEndpoints"
+        "properties": "properties",
+        "network": "network"
       },
       "expandObject": null
     },
@@ -62,13 +63,13 @@
                 "id"
               ],
               [
-                "properties.provisioningState",
+                "properties.privateLinkServiceConnectionState.status",
                 "eq",
-                "Succeeded"
+                "Approved"
               ]
             ],
             "operator": "and",
-            "whereObject": "privateEndpoints",
+            "whereObject": "network.privateEndpointConnections",
             "atLeast": 1
           }
         ]
@@ -82,9 +83,10 @@
     "html": {
       "data": {
         "properties": {
-          "name": "Key Vault Name",
+          "id": "id",
+          "name": "Name",
           "location": "Location",
-          "privateEndpoints.id": "Private Endpoint"
+          "network.privateEndpointConnections": "Private Endpoints"
         },
         "expandObject": null
       },
@@ -96,7 +98,8 @@
           "properties": [
             "id",
             "name",
-            "networking"
+            "properties",
+            "network"
           ],
           "expandObject": null,
           "limit": null
@@ -109,9 +112,10 @@
     "text": {
       "data": {
         "properties": {
-          "name": "Key Vault Name",
+          "id": "id",
+          "name": "Name",
           "location": "Location",
-          "networking.privateEndpointConnections.id": "Private Endpoint"
+          "network.privateEndpointConnections": "Private Endpoints"
         },
         "expandObject": null
       },

@@ -7,7 +7,7 @@
   "rationale": "Disabling public network access improves security by ensuring that the service is not directly exposed to the public Internet. This has the added benefit of providing more granular control over security settings and configurations for those additional layers of separation.",
   "impact": "NOTE: Prior to disabling public network access, it is strongly recommended that, for each App Service App, either:\n\u2022 complete virtual network integration as described in \u0022Ensure app is integrated with a virtual network\u0022 OR\n\u2022 set up private endpoints/links as described in \u0022Ensure private endpoints are used to access App Service apps.\u0022 Disabling public network access restricts direct access to the service. This enhances security but will require the configuration of a virtual network and/or private endpoints for any services or users needing access within trusted networks.",
   "remediation": {
-    "text": "\n\t\t\t#### Remediate from Azure Portal\n\t\t\t1. Go to App Services.\n\t\t\t2. Click the name of an app.\n\t\t\t3. Under Settings, click Networking.\n\t\t\t4. Under Inbound traffic configuration, click the text next to Public network access.\n\t\t\t5. Select the radio button next to Disabled.\n\t\t\t6. Click Save.\n\t\t\t7. Check the box to confirm the change.\n\t\t\t8. Click Continue.\n\t\t\t9. Repeat steps 1-8 for each app requiring remediation.\n\t\t",
+    "text": "\n\t\t\t#### Remediate from Azure Portal\n\t\t\t1. Go to App Services.\n\t\t\t2. Click the name of an app.\n\t\t\t3. Under Settings, click Network.\n\t\t\t4. Under Inbound traffic configuration, click the text next to Public network access.\n\t\t\t5. Select the radio button next to Disabled.\n\t\t\t6. Click Save.\n\t\t\t7. Check the box to confirm the change.\n\t\t\t8. Click Continue.\n\t\t\t9. Repeat steps 1-8 for each app requiring remediation.\n\t\t",
     "code": {
       "powerShell": null,
       "iac": null,
@@ -43,7 +43,7 @@
           {
             "conditions": [
               [
-                "networking.publicNetworkAccess",
+                "network.publicNetworkAccess",
                 "ne",
                 "Disabled"
               ]
@@ -71,7 +71,7 @@
           "name": "Name",
           "location": "location",
           "resourceGroupName": "Resource Group Name",
-          "networking.publicNetworkAccess": "Public Network Access"
+          "network.publicNetworkAccess": "Public Network Access"
         },
         "expandObject": null
       },
@@ -90,7 +90,7 @@
             "name",
             "location",
             "resourceGroupName",
-            "networking"
+            "network"
           ],
           "expandObject": null,
           "limit": null
@@ -106,7 +106,7 @@
           "name": "Name",
           "location": "location",
           "resourceGroupName": "Resource Group Name",
-          "networking.publicNetworkAccess": "Public Network Access"
+          "network.publicNetworkAccess": "Public Network Access"
         },
         "expandObject": null
       },

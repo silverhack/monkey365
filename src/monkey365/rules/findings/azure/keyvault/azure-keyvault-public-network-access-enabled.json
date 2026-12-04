@@ -7,7 +7,7 @@
   "rationale": "Disabling public network access improves security by ensuring that a service is not exposed on the public internet.\u003Cbr/\u003E\u003Cbr/\u003ERemoving a point of interconnection from the internet edge to your key vault can strengthen the network security boundary of your system and reduce the risk of exposing the control plane or vault objects to untrusted clients.\u003Cbr/\u003E\u003Cbr/\u003EAlthough Azure resources are never truly isolated from the public internet, disabling the public endpoint removes a line of sight from the public internet and increases the effort required for an attack.",
   "impact": "NOTE: Prior to disabling public network access, it is strongly recommended that, for each key vault, either:\n\u2022 virtual network integration is completed OR\n\u2022 private endpoints/links are set up as described in \u0022Ensure Private Endpoints are used to access Azure Key Vault.\u0022 Disabling public network access restricts access to the service. This enhances security but will require the configuration of a virtual network and/or private endpoints for any services or users needing access within trusted networks.",
   "remediation": {
-    "text": "Remediate from Azure Portal 1. Go to Key vaults. 2. Click the name of a key vault. 3. Under Settings, click Networking. 4. Under Firewalls and virtual networks, next to Allow access from:, click the radio button next to Disable public access. 5. Click Apply. 6. Repeat steps 1-5 for each key vault requiring remediation. Remediate from Azure CLI For each key vault requiring remediation, run the following command to disable public network access:",
+    "text": "Remediate from Azure Portal 1. Go to Key vaults. 2. Click the name of a key vault. 3. Under Settings, click network. 4. Under Firewalls and virtual networks, next to Allow access from:, click the radio button next to Disable public access. 5. Click Apply. 6. Repeat steps 1-5 for each key vault requiring remediation. Remediate from Azure CLI For each key vault requiring remediation, run the following command to disable public network access:",
     "code": {
       "powerShell": null,
       "iac": null,
@@ -42,7 +42,7 @@
           {
             "conditions": [
               [
-                "networking.publicNetworkAccess",
+                "network.publicNetworkAccess",
                 "ne",
                 "Disabled"
               ]
@@ -62,7 +62,7 @@
           "id": "id",
           "name": "name",
           "location": "Location",
-          "networking.publicNetworkAccess": "Public Network Access"
+          "network.publicNetworkAccess": "Public Network Access"
         },
         "expandObject": null
       },
@@ -80,7 +80,7 @@
           "properties": [
             "id",
             "name",
-            "networking"
+            "network"
           ],
           "expandObject": null,
           "limit": null
@@ -96,7 +96,7 @@
           "id": "id",
           "name": "name",
           "location": "Location",
-          "networking.publicNetworkAccess": "Public Network Access"
+          "network.publicNetworkAccess": "Public Network Access"
         },
         "expandObject": null
       },

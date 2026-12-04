@@ -7,7 +7,7 @@
   "rationale": "For sensitive data, private endpoints allow granular control of which services can communicate with Azure MySQL and ensure that this network traffic is private. This can be set this up on a case by case basis for each service to be connected.",
   "impact": "A private endpoint will expose your MySQL database to the network selected, where it can be accessed by either IP or FQDN.",
   "remediation": {
-    "text": "\n\t\t\t##### Audit from Azure Portal \n\t\t\t1. From Azure Database for MySQL flexible servers select a server to audit. \n\t\t\t2. In the column expand \u003E Settings. \n\t\t\t3. Select Networking. \n\t\t\t4. Scroll down to the bottom, and select \u002B Create private endpoint. \n\t\t\t5. Select a subscription and resource group. \n\t\t\t6. Enter an instance name, network interface name, and select the same region that your MySQL server is in. \n\t\t\t7. Verify that the information on Resource is correct. Then select Next \n\t\t\t8. Select the virtual network, and subnet and select Next. \n\t\t\t9. Choose whether to use a dynamic or static IP address and select Next. \n\t\t\t10. Choose Yes or No on Integreate with private DNS zone. \n\t\t\t11. If Yes then select the subscription and resource group, then select Next. \n\t\t\t12. Enter any desired tags, then select Next. \n\t\t\t13. Verify the information, then select Create.\n\t\t",
+    "text": "\n\t\t\t##### Audit from Azure Portal \n\t\t\t1. From Azure Database for MySQL flexible servers select a server to audit. \n\t\t\t2. In the column expand \u003E Settings. \n\t\t\t3. Select network. \n\t\t\t4. Scroll down to the bottom, and select \u002B Create private endpoint. \n\t\t\t5. Select a subscription and resource group. \n\t\t\t6. Enter an instance name, network interface name, and select the same region that your MySQL server is in. \n\t\t\t7. Verify that the information on Resource is correct. Then select Next \n\t\t\t8. Select the virtual network, and subnet and select Next. \n\t\t\t9. Choose whether to use a dynamic or static IP address and select Next. \n\t\t\t10. Choose Yes or No on Integreate with private DNS zone. \n\t\t\t11. If Yes then select the subscription and resource group, then select Next. \n\t\t\t12. Enter any desired tags, then select Next. \n\t\t\t13. Verify the information, then select Create.\n\t\t",
     "code": {
       "powerShell": null,
       "iac": null,
@@ -43,15 +43,17 @@
             "conditions": [
               [
                 "ne",
-                "privateEndpointConnections.id"
+                "id"
               ],
               [
-                "networking.privateEndpointConnections.privateLinkServiceConnectionState.status",
+                "properties.privateLinkServiceConnectionState.status",
                 "eq",
                 "Approved"
               ]
             ],
-            "operator": "and"
+            "operator": "and",
+            "whereObject": "network.privateEndpointConnections",
+            "atLeast": 1
           }
         ]
       }
@@ -66,7 +68,8 @@
         "properties": {
           "name": "Name",
           "location": "location",
-          "resourceGroupName": "Resource Group Name"
+          "resourceGroupName": "Resource Group Name",
+          "network.privateEndpointConnections.id": "Private Endpoint Id"
         },
         "expandObject": null
       },
@@ -79,7 +82,7 @@
             "id",
             "name",
             "location",
-            "networking"
+            "network"
           ],
           "expandObject": null,
           "limit": null
@@ -94,7 +97,8 @@
         "properties": {
           "name": "Name",
           "location": "location",
-          "resourceGroupName": "Resource Group Name"
+          "resourceGroupName": "Resource Group Name",
+          "network.privateEndpointConnections.id": "Private Endpoint Id"
         },
         "expandObject": null
       },

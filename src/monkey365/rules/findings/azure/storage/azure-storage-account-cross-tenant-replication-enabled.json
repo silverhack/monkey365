@@ -41,7 +41,7 @@
           {
             "conditions": [
               [
-                "networking.allowCrossTenantReplication",
+                "network.allowCrossTenantReplication",
                 "ne",
                 "false"
               ]
@@ -61,7 +61,7 @@
           "name": "Name",
           "location": "Location",
           "resourceGroupName": "ResourceGroupName",
-          "networking.allowCrossTenantReplication": "Cross Tenant Replication"
+          "network.allowCrossTenantReplication": "Cross Tenant Replication"
         },
         "expandObject": null
       },
@@ -74,7 +74,7 @@
             "name",
             "location",
             "ResourceGroupName",
-            "networking"
+            "network"
           ],
           "expandObject": null,
           "limit": null
@@ -90,7 +90,7 @@
           "name": "Name",
           "location": "Location",
           "resourceGroupName": "ResourceGroupName",
-          "networking.allowCrossTenantReplication": "Cross Tenant Replication"
+          "network.allowCrossTenantReplication": "Cross Tenant Replication"
         },
         "expandObject": null
       },

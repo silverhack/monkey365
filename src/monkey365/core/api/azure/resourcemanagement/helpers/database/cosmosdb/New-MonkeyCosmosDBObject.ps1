@@ -46,17 +46,16 @@ Function New-MonkeyCosmosDBObject {
         try{
             #Create ordered dictionary
             $CDBObject = [ordered]@{
-                id = $InputObject.Id;
-		        name = $InputObject.Name;
-                type = $InputObject.type;
-                location = $InputObject.location;
-                identity = if($null -ne $InputObject.PsObject.Properties.Item('identity')){$InputObject.identity}else{$null};
-		        tags = $InputObject.tags;
-                properties = $InputObject.properties;
+                id = $InputObject | Select-Object -ExpandProperty id -ErrorAction Ignore;
+		        name = $InputObject | Select-Object -ExpandProperty name -ErrorAction Ignore;
+                location = $InputObject | Select-Object -ExpandProperty location -ErrorAction Ignore;
+		        tags = $InputObject | Select-Object -ExpandProperty tags -ErrorAction Ignore;
+                type = $InputObject | Select-Object -ExpandProperty type -ErrorAction Ignore;
+                identity = $InputObject | Select-Object -ExpandProperty identity -ErrorAction Ignore;
+                properties = $InputObject | Select-Object -ExpandProperty properties -ErrorAction Ignore;
                 resourceGroupName = $InputObject.Id.Split("/")[4];
-                kind = If($null -ne $InputObject.PsObject.Properties.Item('kind')){$InputObject.kind}else{$null};
+                kind = $InputObject | Select-Object -ExpandProperty kind -ErrorAction Ignore;
 		        systemData = $InputObject | Select-Object -ExpandProperty systemData -ErrorAction Ignore
-                minimalTlsVersion = $InputObject.properties| Select-Object -ExpandProperty minimalTlsVersion -ErrorAction Ignore
                 dataEncryption = If($null -ne $InputObject.properties.PsObject.Properties.Item('keyVaultKeyUri') -and $InputObject.properties.keyVaultKeyUri){"cmk"}else{"smk"};
                 sqlRoleAssignments = $null;
                 keys = [PSCustomObject]@{
@@ -77,7 +76,8 @@ Function New-MonkeyCosmosDBObject {
                         lastRotatedInDays = $null;
                     };
                 };
-                networking = [PSCustomObject]@{
+                network = [PSCustomObject]@{
+                    minimalTlsVersion = $InputObject.properties| Select-Object -ExpandProperty minimalTlsVersion -ErrorAction Ignore
                     publicNetworkAccess = $InputObject.properties | Select-Object -ExpandProperty publicNetworkAccess -ErrorAction Ignore
                     networkAclBypass = $InputObject.properties | Select-Object -ExpandProperty networkAclBypass -ErrorAction Ignore
                     ipRules = $InputObject.properties| Select-Object -ExpandProperty ipRules -ErrorAction Ignore
@@ -95,6 +95,7 @@ Function New-MonkeyCosmosDBObject {
                     rawData = $null;
                 };
                 locks = $null;
+                identityRbac = $null;
                 rawObject = $InputObject;
             }
             #Create PsObject

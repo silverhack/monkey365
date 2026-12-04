@@ -69,20 +69,20 @@ Function Get-MonkeyAzMySQlServer {
                 #Get Encryption if any
                 $new_dbServer.encryption = $dbServer.properties | Select-Object -ExpandProperty dataEncryption -ErrorAction Ignore;
                 #Get Public network access
-                $new_dbServer.networking.publicNetworkAccess = $dbServer.properties.network | Select-Object -ExpandProperty publicNetworkAccess -ErrorAction Ignore;
+                $new_dbServer.network.publicNetworkAccess = $dbServer.properties.network | Select-Object -ExpandProperty publicNetworkAccess -ErrorAction Ignore;
                 #Get subnet if any
-                $new_dbServer.networking.subnet = $dbServer.properties.network | Select-Object -ExpandProperty delegatedSubnetResourceId -ErrorAction Ignore;
+                $new_dbServer.network.subnet = $dbServer.properties.network | Select-Object -ExpandProperty delegatedSubnetResourceId -ErrorAction Ignore;
                 #Get Virtual network Id if any
-                If($new_dbServer.networking.subnet){
-                    $new_dbServer.networking.virtualNetworkId = $new_dbServer.networking.subnet.Remove($new_dbServer.networking.subnet.LastIndexOf('/subnets/'))
+                If($new_dbServer.network.subnet){
+                    $new_dbServer.network.virtualNetworkId = $new_dbServer.network.subnet.Remove($new_dbServer.network.subnet.LastIndexOf('/subnets/'))
                 }
                 #Get Private DNS if exists
-                $new_dbServer.networking.privateDNS = $dbServer.properties.network | Select-Object -ExpandProperty privateDnsZoneResourceId -ErrorAction Ignore;
+                $new_dbServer.network.privateDNS = $dbServer.properties.network | Select-Object -ExpandProperty privateDnsZoneResourceId -ErrorAction Ignore;
                 #Get Configuration
                 $new_dbServer.configuration = $new_dbServer | Get-MonkeyAzOSSQlConfig -APIVersion $APIVersion
                 If($new_dbServer.configuration){
                     #Get Tls version
-                    $new_dbServer.networking.minimumTlsVersion = $new_dbServer.configuration.Where({$_.parameterName -eq 'tls_version'}) | Select-Object -ExpandProperty parameterValue
+                    $new_dbServer.network.minimumTlsVersion = $new_dbServer.configuration.Where({$_.parameterName -eq 'tls_version'}) | Select-Object -ExpandProperty parameterValue
                 }
                 #Get databases
                 $new_dbServer.databases = $dbServer | Get-MonkeyAzMySQlDatabase -APIVersion $APIVersion
@@ -168,7 +168,7 @@ Function Get-MonkeyAzMySQlServer {
                     Verbose = $O365Object.verbose;
                     Debug = $O365Object.debug;
 				}
-				$new_dbServer.networking.firewall = Get-MonkeyAzSqlFirewall @p
+				$new_dbServer.network.firewall = Get-MonkeyAzSqlFirewall @p
                 #Get locks
                 $new_dbServer.locks = $new_dbServer | Get-MonkeyAzLockInfo
                 #Get diagnostic settings
@@ -198,7 +198,7 @@ Function Get-MonkeyAzMySQlServer {
                     Verbose = $O365Object.verbose;
                     Debug = $O365Object.debug;
 				}
-				$new_dbServer.networking.privateEndpointConnections = Get-MonkeyAzGenericPrivateEndpoint @p
+				$new_dbServer.network.privateEndpointConnections = Get-MonkeyAzGenericPrivateEndpoint @p
                 #######Get backup if any ########
                 $p = @{
 					InputObject = $new_dbServer;

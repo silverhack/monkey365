@@ -43,16 +43,27 @@
           {
             "conditions": [
               [
-                "networking.publicNetworkAccess",
+                "network.publicNetworkAccess",
                 "ne",
                 "Disabled"
-              ],
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "connectOperator": "and",
+        "filter": [
+          {
+            "conditions": [
               [
                 "eq",
-                "networking.privateEndpointConnections.id"
+                "id"
               ]
             ],
-            "operator": "and"
+            "operator": "and",
+            "whereObject": "network.privateEndpointConnections",
+            "allResources": true
           }
         ]
       }
@@ -68,7 +79,7 @@
           "name": "Name",
           "location": "location",
           "resourceGroupName": "Resource Group Name",
-          "networking.publicNetworkAccess": "Public Network Access"
+          "network.publicNetworkAccess": "Public Network Access"
         },
         "expandObject": null
       },
@@ -87,7 +98,7 @@
             "id",
             "name",
             "location",
-            "networking"
+            "network"
           ],
           "expandObject": null,
           "limit": null
@@ -103,7 +114,7 @@
           "name": "Name",
           "location": "location",
           "resourceGroupName": "Resource Group Name",
-          "networking.publicNetworkAccess": "Public Network Access"
+          "network.publicNetworkAccess": "Public Network Access"
         },
         "expandObject": null
       },

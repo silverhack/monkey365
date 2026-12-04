@@ -7,7 +7,7 @@
   "rationale": "Enabling secure cluster connectivity limits exposure to the public internet, improving security and reducing the risk of external attacks.",
   "impact": "Enabling secure cluster connectivity requires careful network configuration. Before secure cluster connectivity can be enabled, Azure Databricks workspaces must be deployed in a customer-managed virtual network (VNet injection)\u2014refer to the recommendation Ensure that Azure Databricks is deployed in a customer- managed virtual network (VNet).",
   "remediation": {
-    "text": "Remediate from Azure Portal 1. Go to Azure Databricks. 2. Click the name of a workspace. 3. Under Settings, click Networking. 4. Under Network access, next to Deploy Azure Databricks workspace with Secure Cluster Connectivity (No Public IP), click the radio button next to Enabled. 5. Click Save. 6. Repeat steps 1-5 for each workspace requiring remediation.",
+    "text": "Remediate from Azure Portal 1. Go to Azure Databricks. 2. Click the name of a workspace. 3. Under Settings, click network. 4. Under Network access, next to Deploy Azure Databricks workspace with Secure Cluster Connectivity (No Public IP), click the radio button next to Enabled. 5. Click Save. 6. Repeat steps 1-5 for each workspace requiring remediation.",
     "code": {
       "powerShell": null,
       "iac": null,

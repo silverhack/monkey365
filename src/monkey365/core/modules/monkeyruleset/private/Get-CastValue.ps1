@@ -43,16 +43,20 @@ Function Get-CastValue{
     Process{
         $Value = $null;
         If([string]::IsNullOrEmpty($InputObject)){
-            $Value = "$null";
+            $Value = '$null';
         }
         ElseIf($InputObject -is [System.String]){
-            $Value = ("'{0}'" -f [System.Management.Automation.Language.CodeGeneration]::EscapeSingleQuotedStringContent($InputObject))
+            $Value = ("'{0}'" -f [System.Management.Automation.Language.CodeGeneration]::EscapeSingleQuotedStringContent([System.String]$InputObject))
         }
         ElseIf($InputObject -is [Boolean]){
             $Value = ('{0}' -f $InputObject)
         }
         ElseIf ($InputObject -is [System.Collections.IEnumerable] -and $InputObject -isnot [string]){
-            $Value = ('@({0})' -f ('"' + ($InputObject -join '","')+ '"'))
+            $_values = [System.Collections.Generic.List[System.String]]::new();
+            ForEach ($Item in $InputObject){
+                [void]$_values.Add("'{0}'" -f [System.Management.Automation.Language.CodeGeneration]::EscapeSingleQuotedStringContent([System.String]$Item));
+            }
+            $Value = '@({0})' -f ($_values -join ',');
         }
         return $Value
     }

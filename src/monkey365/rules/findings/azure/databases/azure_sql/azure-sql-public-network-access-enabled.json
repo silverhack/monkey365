@@ -42,7 +42,7 @@
           {
             "conditions": [
               [
-                "networking.publicNetworkAccess",
+                "network.publicNetworkAccess",
                 "eq",
                 "Enabled"
               ]
@@ -62,7 +62,7 @@
           "name": "Name",
           "location": "location",
           "resourceGroupName": "Resource Group Name",
-          "networking.publicNetworkAccess": "Public Network Access"
+          "network.publicNetworkAccess": "Public Network Access"
         },
         "expandObject": null
       },
@@ -81,7 +81,7 @@
             "id",
             "name",
             "location",
-            "networking"
+            "network"
           ],
           "expandObject": null,
           "limit": null
@@ -97,7 +97,7 @@
           "name": "Name",
           "location": "location",
           "resourceGroupName": "Resource Group Name",
-          "networking.publicNetworkAccess": "Public Network Access"
+          "network.publicNetworkAccess": "Public Network Access"
         },
         "expandObject": null
       },

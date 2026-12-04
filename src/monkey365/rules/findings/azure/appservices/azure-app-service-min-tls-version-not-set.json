@@ -47,7 +47,7 @@
           {
             "conditions": [
               [
-                "networking.minimumTlsVersion",
+                "network.minimumTlsVersion",
                 "notmatch",
                 "1.2|1.3"
               ]
@@ -75,7 +75,7 @@
           "name": "Name",
           "location": "location",
           "resourceGroupName": "Resource Group Name",
-          "networking.minimumTlsVersion": "Minimum TLS Version"
+          "network.minimumTlsVersion": "Minimum TLS Version"
         },
         "expandObject": null
       },
@@ -88,7 +88,7 @@
             "name",
             "location",
             "resourceGroupName",
-            "networking"
+            "network"
           ],
           "expandObject": null,
           "limit": null
@@ -104,7 +104,7 @@
           "name": "Name",
           "location": "location",
           "resourceGroupName": "Resource Group Name",
-          "networking.minimumTlsVersion": "Minimum TLS Version"
+          "network.minimumTlsVersion": "Minimum TLS Version"
         },
         "expandObject": null
       },
