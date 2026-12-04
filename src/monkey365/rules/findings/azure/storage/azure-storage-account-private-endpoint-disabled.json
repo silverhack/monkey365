@@ -43,10 +43,11 @@
     "selectCondition": {},
     "data": {
       "properties": {
-        "id": "StorageId",
+        "id": "id",
         "name": "name",
         "location": "location",
-        "networking.privateEndpointConnections": "privateEndpoints"
+		"properties": "properties",
+        "network": "network"
       },
       "expandObject": null
     },
@@ -83,7 +84,7 @@
           "id": "id",
           "name": "Name",
           "location": "Location",
-          "properties.privateEndpointConnections": "Private Endpoints"
+          "privateEndpoints": "Private Endpoints"
         },
         "expandObject": null
       },
