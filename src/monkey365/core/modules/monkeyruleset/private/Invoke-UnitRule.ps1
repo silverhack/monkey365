@@ -49,7 +49,14 @@ Function Invoke-UnitRule{
     Process{
         If($null -ne $InputObject.query){
             #Get Matched elements
-            $matched_elements = Get-QueryResult -InputObject $ObjectsToCheck -Query $InputObject.query
+            try{
+                $matched_elements = Get-QueryResult -InputObject $ObjectsToCheck -Query $InputObject.query
+            }
+            Catch{
+                $displayName = $InputObject | Select-Object -ExpandProperty displayName -ErrorAction Ignore
+                Write-Warning ("Unable to get query from {0}" -f $displayName)
+                Write-Error $_
+            }
             #Get extra validation
             $moreThan = $InputObject.rule | Select-Object -ExpandProperty moreThan -ErrorAction Ignore | Convert-Value
             $lessThan = $InputObject.rule | Select-Object -ExpandProperty lessThan -ErrorAction Ignore | Convert-Value

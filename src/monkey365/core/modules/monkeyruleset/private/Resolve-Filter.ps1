@@ -70,8 +70,15 @@ Function Resolve-Filter{
         Else{
             Write-Warning $Script:messages.UnrecognizedFilter
         }
+        $_allResources = $atLeast = $null;
         #Check if atLeast
         $atLeast = $InputObject | Select-Object -ExpandProperty atLeast -ErrorAction Ignore
+        #Check if allResources
+        $out = $InputObject | Select-Object -ExpandProperty allResources -ErrorAction Ignore
+        If($null -ne $out){
+            $_allResources = $null;
+            [void][bool]::TryParse($out, [ref]$_allResources);
+        }
     }
     End{
         Switch($option){
@@ -101,17 +108,20 @@ Function Resolve-Filter{
                     $query = ConvertFrom-Condition @condition
                     if($null -ne $whereObject -and $null -ne $query){
                         If($null -ne $atLeast){
-                            ('@($_.{0}).Where({{{1}}}).Count -lt {2}' -f $whereObject,$query,$atLeast)
+                            ('([object[]]$_.{0}).Where({{{1}}}).Count -lt {2}' -f $whereObject,$query,$atLeast)
+                        }
+                        ElseIf($null -ne $_allResources -and $_allResources){
+                            ('([object[]]$_.{0}).Where({{{1}}}).Count -eq ([object[]]$_.{0}).Count' -f $whereObject,$query)
                         }
                         Else{
-                            ('@($_.{0}).Where({{{1}}})' -f $whereObject,$query)
+                            ('([object[]]$_.{0}).Where({{{1}}})' -f $whereObject,$query)
                         }
                     }
                 }
                 Else{
                     New-Variable -Name queryIsOpen -Value $True -Scope Script -Force
                     #Potential where Object outside pipeline
-                    ('@(${0}).Where({' -f $whereObject)
+                    ('([object[]]${0}).Where({' -f $whereObject)
                 }
             }
             'getValue'
