@@ -2536,16 +2536,13 @@
 </li>
 <li>Microsoft 365 environments<ul>
 <li>Grant the given identity the role of <strong>Global Reader</strong></li>
-<li>For SharePoint Online, grant the given identity the role of <strong>Sharepoint Administrator</strong>. Please note that Global Reader role can't access to SharePoint admin features as a reader using PowerShell. Please refer to the <a href='https://docs.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#global-reader' target='_blank'>Global Reader</a> notes on Microsoft.</li>
 </ul>
 </li>
 </ul>
 <h2 id="service-principal-authentication">Service Principal Authentication<a class="headerlink" href="#service-principal-authentication" title="Permanent link">&para;</a></h2>
 <p>Access to APIs and Microsoft services require configuration of access scopes and roles. If you want a client application to access Azure and Microsoft 365 services, configure permissions to access the API in the app registration. The following permissions must be granted to the client application created in Azure:</p>
 <ul>
-<li>
-<p>Microsoft Entra ID environment</p>
-<ul>
+<li>Microsoft Entra ID environment<ul>
 <li>User.Read.All,</li>
 <li>Application.Read.All,</li>
 <li>Policy.Read.All,</li>
@@ -2562,15 +2559,12 @@
 <li>UserAuthenticationMethod.Read.All</li>
 </ul>
 </li>
-<li>
-<p>Azure</p>
-<ul>
+<li>Azure<ul>
 <li><strong>Reader</strong> role in all the subscriptions to assess</li>
 </ul>
 </li>
 <li>SharePoint Online<ul>
-<li>Sites.FullControl.All</li>
-<li>Grant the given identity the role of <strong>SharePoint Administrator</strong></li>
+<li>Sites.Read.All</li>
 </ul>
 </li>
 <li>Exchange Online and Security and Compliance<ul>
