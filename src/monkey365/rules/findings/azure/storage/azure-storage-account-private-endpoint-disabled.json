@@ -46,7 +46,7 @@
         "id": "id",
         "name": "name",
         "location": "location",
-		"properties": "properties",
+        "properties": "properties",
         "network": "network"
       },
       "expandObject": null
