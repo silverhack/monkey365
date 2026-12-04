@@ -57,7 +57,7 @@ Function New-MonkeyStorageManagedLustreObject {
                 properties = $InputObject | Select-Object -ExpandProperty properties -ErrorAction Ignore;
                 importJobs = $null;
                 autoExportJobs = $null;
-                networking = [PSCustomObject]@{
+                network = [PSCustomObject]@{
                     settings = [PSCustomObject]@{
                         mgsAddress = $InputObject.properties.clientInfo | Select-Object -ExpandProperty mgsAddress -ErrorAction Ignore
                         mountCommand = $InputObject.properties.clientInfo | Select-Object -ExpandProperty mountCommand -ErrorAction Ignore

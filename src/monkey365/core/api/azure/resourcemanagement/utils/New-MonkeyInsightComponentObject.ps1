@@ -55,7 +55,7 @@ Function New-MonkeyInsightComponentObject {
                 properties = $InputObject.properties;
                 resourceGroupName = $InputObject.Id.Split("/")[4];
                 locks = $null;
-                networking = [PSCustomObject]@{
+                network = [PSCustomObject]@{
                     publicNetworkAccessForIngestion = $InputObject.properties | Select-Object -ExpandProperty publicNetworkAccessForIngestion -ErrorAction Ignore
                     publicNetworkAccessForQuery = $InputObject.properties | Select-Object -ExpandProperty publicNetworkAccessForQuery -ErrorAction Ignore
                     PrivateLinkScopedResources = [PSCustomObject]@{

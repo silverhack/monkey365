@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-Function New-MonkeyAzDiagnosticObject {
+Function New-MonkeyDiagnosticSettingObject {
 <#
         .SYNOPSIS
 		Create a new diagnostic setting object
@@ -29,7 +29,7 @@ Function New-MonkeyAzDiagnosticObject {
         .NOTES
 	        Author		: Juan Garrido
             Twitter		: @tr1ana
-            File Name	: New-MonkeyAzDiagnosticObject
+            File Name	: New-MonkeyDiagnosticSettingObject
             Version     : 1.0
 
         .LINK

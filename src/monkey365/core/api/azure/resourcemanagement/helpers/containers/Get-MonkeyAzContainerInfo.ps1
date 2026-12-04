@@ -66,10 +66,10 @@ Function Get-MonkeyAzContainerInfo {
 		    $containerObj = Get-MonkeyAzObjectById @p
             $newContainer = $containerObj | New-MonkeyContainerObject
             #Get virtualNetworkId
-            If($null -ne $newContainer.networking.subnetIds){
-                $subnetId = $newContainer.networking.subnetIds | Select-Object -First 1 -ErrorAction Ignore
+            If($null -ne $newContainer.network.subnetIds){
+                $subnetId = $newContainer.network.subnetIds | Select-Object -First 1 -ErrorAction Ignore
                 If($null -ne $subnetId){
-                    $newContainer.networking.virtualNetworkId = $subnetId.id.Remove($subnetId.id.LastIndexOf('/subnets/'));
+                    $newContainer.network.virtualNetworkId = $subnetId.id.Remove($subnetId.id.LastIndexOf('/subnets/'));
                 }
             }
             #Get Containers

@@ -79,7 +79,7 @@ Function Get-MonkeyAzCosmosDBInfo {
                     Verbose = $O365Object.verbose;
                     Debug = $O365Object.debug;
 		        }
-		        $cosmosDBObject.networking.networkSecurityPerimeterConfigurations = Get-MonkeyAzObjectById @p
+		        $cosmosDBObject.network.networkSecurityPerimeterConfigurations = Get-MonkeyAzObjectById @p
                 # Get Private Endpoint connections
                 $p = @{
 					InputObject = $cosmosDBObject;
@@ -88,7 +88,7 @@ Function Get-MonkeyAzCosmosDBInfo {
                     Verbose = $O365Object.verbose;
                     Debug = $O365Object.debug;
 				}
-		        $cosmosDBObject.networking.privateEndpointConnections = Get-MonkeyAzGenericPrivateEndpoint @p
+		        $cosmosDBObject.network.privateEndpointConnections = Get-MonkeyAzGenericPrivateEndpoint @p
                 # Get Private Link Resources
                 $p = @{
 			        Id = $cosmosDBObject.Id;
@@ -98,11 +98,13 @@ Function Get-MonkeyAzCosmosDBInfo {
                     Verbose = $O365Object.verbose;
                     Debug = $O365Object.debug;
 		        }
-		        $cosmosDBObject.networking.privateLinkResources = Get-MonkeyAzObjectById @p
+		        $cosmosDBObject.network.privateLinkResources = Get-MonkeyAzObjectById @p
                 #Get locks
                 $cosmosDBObject.locks = $cosmosDBObject | Get-MonkeyAzLockInfo
                 #Get sql role assignment
                 $cosmosDBObject.sqlRoleAssignments = $cosmosDBObject | Get-MonkeyAzCosmosDBRoleAssignment
+                #Get managed identity RBAC
+                $cosmosDBObject.identityRbac = $cosmosDBObject | Get-MonkeyAzRBACForManagedIdentity
                 #Get diagnostic settings
                 If($InputObject.supportsDiagnosticSettings -eq $True){
                     $p = @{

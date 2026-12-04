@@ -222,7 +222,7 @@ Function Get-MonkeyAzStorageAccountInfo {
                     Debug = $O365Object.debug;
                     InformationAction = $O365Object.InformationAction;
                 }
-                $strObject.networking.privateEndpointConnections = Get-MonkeyAzGenericPrivateEndpoint @p
+                $strObject.network.privateEndpointConnections = Get-MonkeyAzGenericPrivateEndpoint @p
                 #Get network security perimeter for storage account
                 $p = @{
                     Id = $strObject.Id;
@@ -232,7 +232,7 @@ Function Get-MonkeyAzStorageAccountInfo {
                     Debug = $O365Object.debug;
                     InformationAction = $O365Object.InformationAction;
                 }
-                $strObject.networking.networkSecurityPerimeterConfigurations = Get-MonkeyAzObjectById @p
+                $strObject.network.networkSecurityPerimeterConfigurations = Get-MonkeyAzObjectById @p
 				#return object
 				return $strObject
             }

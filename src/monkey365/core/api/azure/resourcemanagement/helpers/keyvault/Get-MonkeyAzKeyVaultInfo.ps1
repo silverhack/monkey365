@@ -120,7 +120,7 @@ Function Get-MonkeyAzKeyVaultInfo {
                     Verbose = $O365Object.verbose;
                     Debug = $O365Object.debug;
 				}
-		        $vaultObject.networking.privateEndpointConnections = Get-MonkeyAzGenericPrivateEndpoint @p
+		        $vaultObject.network.privateEndpointConnections = Get-MonkeyAzGenericPrivateEndpoint @p
                 return $vaultObject
             }
         }

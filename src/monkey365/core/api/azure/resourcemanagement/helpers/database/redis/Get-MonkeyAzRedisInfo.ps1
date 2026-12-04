@@ -100,7 +100,7 @@ Function Get-MonkeyAzRedisInfo {
 					}
 					$privateEndpoint = Get-MonkeyAzRedisPrivateEndpoint @p
                     If($privateEndpoint){
-                        $newRedis.networking.privateEndpointConnections = $privateEndpoint
+                        $newRedis.network.privateEndpointConnections = $privateEndpoint
                     }
                     #######Get Firewall rules########
                     $p = @{
@@ -109,7 +109,7 @@ Function Get-MonkeyAzRedisInfo {
                         Verbose = $O365Object.verbose;
                         Debug = $O365Object.debug;
 					}
-					$newRedis.networking.firewall = Get-MonkeyAzRedisFirewallRule @p
+					$newRedis.network.firewall = Get-MonkeyAzRedisFirewallRule @p
                     #Get locks
                     $newRedis.locks = $newRedis | Get-MonkeyAzLockInfo
                     #Get diagnostic settings

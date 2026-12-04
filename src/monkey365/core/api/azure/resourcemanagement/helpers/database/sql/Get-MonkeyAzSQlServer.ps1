@@ -67,7 +67,7 @@ Function Get-MonkeyAzSQlServer {
             If($dbServer){
                 $new_dbServer = $dbServer | New-MonkeyDatabaseServerObject
                 #Get Public network access
-                $new_dbServer.networking.publicNetworkAccess = $dbServer.properties | Select-Object -ExpandProperty publicNetworkAccess -ErrorAction Ignore;
+                $new_dbServer.network.publicNetworkAccess = $dbServer.properties | Select-Object -ExpandProperty publicNetworkAccess -ErrorAction Ignore;
                 #######Get virtual network rules########
                 $p = @{
 	                Server = $dbServer;
@@ -78,12 +78,12 @@ Function Get-MonkeyAzSQlServer {
                 }
                 $vNetwork = Get-MonkeyAzServerVirtualNetworkRule @p
                 If($vNetwork){
-                    $new_dbServer.networking.virtualNetworkRules = $vNetwork
+                    $new_dbServer.network.virtualNetworkRules = $vNetwork
                     $vnetworkSubnetId = $vNetwork.properties | Select-Object -ExpandProperty virtualNetworkSubnetId -ErrorAction Ignore
                     If($vnetworkSubnetId){
                         #Get subnet if any
-                        $new_dbServer.networking.subnet = $vnetworkSubnetId
-                        $new_dbServer.networking.virtualNetworkId = $vnetworkSubnetId.Remove($vnetworkSubnetId.LastIndexOf('/subnets/'))
+                        $new_dbServer.network.subnet = $vnetworkSubnetId
+                        $new_dbServer.network.virtualNetworkId = $vnetworkSubnetId.Remove($vnetworkSubnetId.LastIndexOf('/subnets/'))
                     }
                 }
                 #######Get Private Endpoint connections########
@@ -94,7 +94,7 @@ Function Get-MonkeyAzSQlServer {
                     Verbose = $O365Object.verbose;
                     Debug = $O365Object.debug;
 				}
-				$new_dbServer.networking.privateEndpointConnections = Get-MonkeyAzGenericPrivateEndpoint @p
+				$new_dbServer.network.privateEndpointConnections = Get-MonkeyAzGenericPrivateEndpoint @p
                 #Get Databases
                 $new_dbServer.databases = $new_dbServer | Get-MonkeyAzSQlDatabase -APIVersion $APIVersion
                 #Get Vulnerability config
@@ -206,7 +206,7 @@ Function Get-MonkeyAzSQlServer {
                     Verbose = $O365Object.verbose;
                     Debug = $O365Object.debug;
 				}
-				$new_dbServer.networking.firewall = Get-MonkeyAzSqlFirewall @p
+				$new_dbServer.network.firewall = Get-MonkeyAzSqlFirewall @p
                 #######Get Connection policy########
                 $p = @{
 					Server = $new_dbServer;
@@ -214,7 +214,7 @@ Function Get-MonkeyAzSQlServer {
                     Verbose = $O365Object.verbose;
                     Debug = $O365Object.debug;
 				}
-				$new_dbServer.networking.connectionPolicy = Get-MonkeyAzSQLServerConnectionPolicy @p
+				$new_dbServer.network.connectionPolicy = Get-MonkeyAzSQLServerConnectionPolicy @p
                 #Get locks
                 $new_dbServer.locks = $new_dbServer | Get-MonkeyAzLockInfo
                 #Get diagnostic settings

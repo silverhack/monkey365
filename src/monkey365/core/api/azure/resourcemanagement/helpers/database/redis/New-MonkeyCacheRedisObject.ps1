@@ -61,7 +61,7 @@ Function New-MonkeyCacheRedisObject {
                     accessPolicy = $null;
                     accessPolicyAssignments = $null;
                 }
-                networking = [PSCustomObject]@{
+                network = [PSCustomObject]@{
                     minimumTlsVersion = $InputObject.properties | Select-Object -ExpandProperty minimumTlsVersion -ErrorAction Ignore
                     supportsHttpsTrafficOnly = If($InputObject.properties.enableNonSslPort -eq $false){$True}Else{$false};
                     settings = [PSCustomObject]@{

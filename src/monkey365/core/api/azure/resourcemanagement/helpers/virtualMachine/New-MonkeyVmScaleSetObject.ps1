@@ -55,7 +55,7 @@ Function New-MonkeyVmScaleSetObject {
                 properties = $InputObject | Select-Object -ExpandProperty properties -ErrorAction Ignore;
                 resourceGroupName = $InputObject.Id.Split("/")[4];
                 virtualMachineProfile = $InputObject.properties | Select-Object -ExpandProperty virtualMachineProfile -ErrorAction Ignore
-                networking = [PSCustomObject]@{
+                network = [PSCustomObject]@{
                     virtualNetworks = $null;
                     subnets = $null;
                     networkSecurityGroups = $null;

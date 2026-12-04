@@ -61,7 +61,7 @@ Function New-MonkeyDatabaseServerObject {
                 administratorLogin = $InputObject.properties | Select-Object -ExpandProperty administratorLogin -ErrorAction Ignore
                 encryption = $null;
                 requireInfrastructureEncryption = $false;
-                networking = [PSCustomObject]@{
+                network = [PSCustomObject]@{
                     minimumTlsVersion = if($null -ne $InputObject.properties.PsObject.Properties.Item('minimalTlsVersion')){$InputObject.properties.minimalTlsVersion}else{$null};
                     settings = [PSCustomObject]@{
                         hostName = $InputObject.properties | Select-Object -ExpandProperty fullyQualifiedDomainName -ErrorAction Ignore

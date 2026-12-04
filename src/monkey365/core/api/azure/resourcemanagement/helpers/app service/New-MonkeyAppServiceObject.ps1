@@ -55,7 +55,7 @@ Function New-MonkeyAppServiceObject {
                 properties = $InputObject | Select-Object -ExpandProperty properties -ErrorAction Ignore
                 resourceGroupName = $InputObject.Id.Split("/")[4];
 		        fqdn = $InputObject.properties.defaultHostName;
-                networking = [PSCustomObject]@{
+                network = [PSCustomObject]@{
                     httpsOnly = $InputObject.properties | Select-Object -ExpandProperty httpsOnly -ErrorAction Ignore
                     endToEndEncryptionEnabled = $InputObject.properties | Select-Object -ExpandProperty endToEndEncryptionEnabled -ErrorAction Ignore
                     minimumTlsVersion = $null;
