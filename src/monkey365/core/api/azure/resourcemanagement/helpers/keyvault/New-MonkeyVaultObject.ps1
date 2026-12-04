@@ -57,9 +57,9 @@ Function New-MonkeyVaultObject {
                 sku = $InputObject.properties | Select-Object -ExpandProperty sku -ErrorAction Ignore;
                 tenantId = $InputObject.properties | Select-Object -ExpandProperty tenantId -ErrorAction Ignore;
                 provisioningState = $InputObject.properties | Select-Object -ExpandProperty provisioningState -ErrorAction Ignore;
-                enableRbacAuthorization = if($null -ne $InputObject.Psobject.Properties.Item('enableRbacAuthorization')){$InputObject.properties.enableRbacAuthorization}else{$false};
+                enableRbacAuthorization = if($null -ne $InputObject.properties.Psobject.Properties.Item('enableRbacAuthorization')){$InputObject.properties.enableRbacAuthorization}else{$false};
                 locks = $null;
-                networking = [PSCustomObject]@{
+                network = [PSCustomObject]@{
                     bypassAzureServices = $InputObject.properties.networkAcls.bypass -match 'AzureServices';
                     allowAccessFromAllNetworks = if ($InputObject.properties.networkAcls.virtualNetworkRules.Count -eq 0 -and $InputObject.properties.networkAcls.ipRules.Count -eq 0 -and $InputObject.properties.networkAcls.defaultAction -eq 'Allow'){$true}else{$false};
                     publicNetworkAccess = $InputObject.properties | Select-Object -ExpandProperty publicNetworkAccess -ErrorAction Ignore
@@ -72,8 +72,8 @@ Function New-MonkeyVaultObject {
                     privateLinkResources = $null;
                 };
                 protection = [PSCustomObject]@{
-                    enablePurgeProtection = If($null -ne $InputObject.Properties.PsObject.Properties.Item('enablePurgeProtection')){$InputObject.Properties.enablePurgeProtection}Else{$false};
-                    softDeleteEnabled = if($null -ne $InputObject.properties.PsObject.Properties.Item('enableSoftDelete')){$InputObject.properties.enableSoftDelete}else{$false};
+                    enablePurgeProtection = If($null -ne $InputObject.properties.PsObject.Properties.Item('enablePurgeProtection')){$InputObject.properties.enablePurgeProtection}Else{$false};
+                    softDeleteEnabled = If($null -ne $InputObject.properties.PsObject.Properties.Item('enableSoftDelete')){$InputObject.properties.enableSoftDelete}else{$false};
                 };
                 diagnosticSettings = [PSCustomObject]@{
                     enabled = $false;
